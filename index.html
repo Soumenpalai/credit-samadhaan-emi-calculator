@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Calculate your monthly EMI instantly with Credit Samadhaan EMI Calculator. Plan your loan with clarity.">
+
+  <meta name="theme-color" content="#101b35">
+
+  <title>EMI Calculator | Credit Samadhaan</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+
+    <div class="logo">
+      Credit <span>Samadhaan</span>
+    </div>
+
+    <span class="company-tagline">
+      Your Trusted Financial Partner
+    </span>
+
+    <h1>EMI Calculator</h1>
+
+    <p>
+      Calculate your monthly EMI and plan your loan smartly.
+    </p>
+
+  </header>
+
+  <main class="page-shell">
+
+    <!-- INTRO SECTION -->
+    <section class="intro">
+
+      <p class="eyebrow">
+        BORROW SMARTER · PLAN BETTER
+      </p>
+
+      <h1>
+        Make your next move<br>
+        <span>with clarity.</span>
+      </h1>
+
+      <p class="intro-copy">
+        Get a clear picture of your monthly loan commitment.
+        Adjust the numbers and see your estimated EMI instantly.
+      </p>
+
+    </section>
+
+    <!-- EMI CALCULATOR -->
+    <section class="calculator-grid">
+
+      <!-- INPUT CARD -->
+      <div class="card input-card">
+
+        <div class="card-heading">
+
+          <div>
+            <p class="section-kicker">01 / YOUR DETAILS</p>
+            <h2>Set up your loan</h2>
+          </div>
+
+          <span class="heading-icon">↗</span>
+
+        </div>
+
+        <!-- LOAN AMOUNT -->
+        <div class="field">
+
+          <div class="field-top">
+
+            <label for="amount">Loan amount</label>
+
+            <div class="number-control">
+              <span>₹</span>
+
+              <input
+                id="amount"
+                type="number"
+                min="10000"
+                max="10000000"
+                step="10000"
+                value="500000"
+              >
+            </div>
+
+          </div>
+
+          <input
+            class="range"
+            id="amountRange"
+            type="range"
+            min="10000"
+            max="10000000"
+            step="10000"
+            value="500000"
+            aria-label="Loan amount slider"
+          >
+
+          <div class="range-labels">
+            <span>₹10 thousand</span>
+            <span>₹1 crore</span>
+          </div>
+
+        </div>
+
+        <!-- INTEREST RATE -->
+        <div class="field">
+
+          <div class="field-top">
+
+            <label for="rate">
+              Interest rate (per annum)
+            </label>
+
+            <div class="number-control">
+
+              <input
+                id="rate"
+                type="number"
+                min="0"
+                max="36"
+                step="0.1"
+                value="10.5"
+              >
+
+              <span>%</span>
+
+            </div>
+
+          </div>
+
+          <input
+            class="range"
+            id="rateRange"
+            type="range"
+            min="0"
+            max="36"
+            step="0.1"
+            value="10.5"
+            aria-label="Interest rate slider"
+          >
+
+          <div class="range-labels">
+            <span>0%</span>
+            <span>36%</span>
+          </div>
+
+        </div>
+
+        <!-- LOAN TENURE -->
+        <div class="field field-last">
+
+          <div class="field-top">
+
+            <label for="tenure">Loan tenure</label>
+
+            <div class="number-control">
+
+              <input
+                id="tenure"
+                type="number"
+                min="1"
+                max="360"
+                step="1"
+                value="60"
+              >
+
+              <span>months</span>
+
+            </div>
+
+          </div>
+
+          <input
+            class="range"
+            id="tenureRange"
+            type="range"
+            min="1"
+            max="360"
+            value="60"
+            aria-label="Loan tenure slider"
+          >
+
+          <div class="range-labels">
+            <span>1 month</span>
+            <span>30 years</span>
+          </div>
+
+        </div>
+
+        <p class="input-hint">
+          ✦ Try different combinations to find an EMI that fits your budget.
+        </p>
+
+      </div>
+
+      <!-- RESULT CARD -->
+      <aside class="result-card" aria-live="polite">
+
+        <div class="result-top">
+
+          <div>
+            <p class="section-kicker light">
+              02 / YOUR ESTIMATE
+            </p>
+
+            <h2>Monthly EMI</h2>
+          </div>
+
+          <span class="result-icon">₹</span>
+
+        </div>
+
+        <p class="emi-value" id="emi">
+          ₹10,747
+        </p>
+
+        <p class="per-month">
+          per month · estimated payment
+        </p>
+
+        <div class="result-divider"></div>
+
+        <div class="result-row">
+          <span>Principal amount</span>
+          <strong id="principal">₹5,00,000</strong>
+        </div>
+
+        <div class="result-row">
+          <span>Total interest</span>
+          <strong id="interest">₹1,44,820</strong>
+        </div>
+
+        <div class="result-row total-row">
+          <span>Total repayment</span>
+          <strong id="total">₹6,44,820</strong>
+        </div>
+
+        <!-- REPAYMENT BREAKDOWN -->
+        <div class="composition-heading">
+          <span>Repayment breakdown</span>
+          <span>100%</span>
+        </div>
+
+        <div
+          class="composition-bar"
+          role="img"
+          aria-label="Principal and interest repayment breakdown"
+        >
+          <span id="principalBar"></span>
+          <span id="interestBar"></span>
+        </div>
+
+        <div class="legend">
+
+          <span>
+            ● Principal
+            <b id="principalPct">77.5%</b>
+          </span>
+
+          <span>
+            ● Interest
+            <b id="interestPct">22.5%</b>
+          </span>
+
+        </div>
+
+        <p class="disclaimer">
+          Illustrative estimate for a fixed-rate loan on a monthly
+          reducing balance. Actual terms, fees and EMI may vary by lender.
+        </p>
+
+      </aside>
+
+    </section>
+
+    <!-- SUPPORT SECTION -->
+    <section class="support-grid">
+
+      <article class="support-card">
+
+        <span class="support-number">A</span>
+
+        <div>
+
+          <h3>How EMI works</h3>
+
+          <p>
+            Your EMI is calculated from the principal,
+            monthly interest rate and number of monthly instalments.
+          </p>
+
+          <div class="formula">
+            EMI = P × r × (1+r)^n / ((1+r)^n − 1)
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="support-card">
+
+        <span class="support-number">B</span>
+
+        <div>
+
+          <h3>Build healthy credit habits</h3>
+
+          <p>
+            Choose a repayment amount you can comfortably manage.
+            Paying EMIs on time can help support a healthy credit history.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
+
+    <!-- BOTTOM NOTE -->
+    <p class="bottom-note">
+      A little planning today can make borrowing feel more manageable.
+    </p>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <span>© Credit Samadhaan</span>
+
+    <span>Clarity for every credit decision.</span>
+
+  </footer>
+
+</body>
+</html>
